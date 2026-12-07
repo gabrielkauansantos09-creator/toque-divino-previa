@@ -1,0 +1,49 @@
+{
+  "nome": "Toque Divino",
+  "nomeCompleto": "Toque Divino — Padaria e Confeitaria",
+  "segmento": "Padaria e confeitaria",
+  "endereco": {
+    "rua": "Av. Guerino Osvaldo, 116",
+    "bairro": "Centro",
+    "cidade": "Descalvado",
+    "uf": "SP",
+    "cep": null,
+    "pais": "BR"
+  },
+  "telefone": {
+    "exibicao": "(19) 3583-8783",
+    "e164": "+551935838783"
+  },
+  "whatsapp": {
+    "numero": null,
+    "mensagemPadrao": "Olá! Vi o site da Toque Divino e gostaria de fazer um pedido."
+  },
+  "horario": {
+    "abertura": "06:00",
+    "fechamento": null,
+    "dias": null
+  },
+  "faixaPreco": "R$ 1–100 por pessoa",
+  "servicos": ["Consumo no local", "Retirada", "Entrega"],
+  "google": {
+    "nota": 4.4,
+    "avaliacoes": 310,
+    "fonte": "Google",
+    "consultadoEm": null
+  },
+  "redes": {
+    "instagram": null,
+    "facebook": null
+  },
+  "dominio": {
+    "url": "https://www.toquedivino.com.br",
+    "confirmado": false
+  },
+  "pizzas": {
+    "confirmadoPeloDono": true,
+    "saboresConfirmados": false
+  },
+  "mapa": {
+    "consulta": "Toque Divino, Av. Guerino Osvaldo, 116 - Centro, Descalvado - SP"
+  }
+}

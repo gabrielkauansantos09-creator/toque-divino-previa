@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Destaques from '../components/Destaques.astro';
+import Cardapio from '../components/Cardapio.astro';
+import Bolos from '../components/Bolos.astro';
+import ComoPedir from '../components/ComoPedir.astro';
+import Avaliacoes from '../components/Avaliacoes.astro';
+import Sobre from '../components/Sobre.astro';
+import Localizacao from '../components/Localizacao.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import CtaFlutuante from '../components/CtaFlutuante.astro';
+import { isDev, pendenciasAbertas, pendenciasBloqueantes } from '../lib/site';
+
+const titulo = 'Toque Divino — Padaria, confeitaria e pizzas no Centro de Descalvado';
+const descricao =
+  'Pão de queijo, brownies, doces variados, bolos de aniversário e pizzas no Centro de Descalvado. Consumo no local, retirada e entrega. Abrimos às 6h.';
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <Header />
+
+  <main id="conteudo">
+    <Hero />
+    <Destaques />
+    <Cardapio />
+    <Bolos />
+    <ComoPedir />
+    <Avaliacoes />
+    <Sobre />
+    <Localizacao />
+    <Faq />
+  </main>
+
+  <CtaFlutuante />
+  <Footer />
+
+  {
+    isDev && (
+      <aside class="aviso-dev" role="status">
+        <strong>Prévia de desenvolvimento</strong>
+        <p>
+          {pendenciasBloqueantes.length} pendências bloqueiam a publicação ({pendenciasAbertas.length}{' '}
+          abertas no total). Rode <code>npm run check:publish</code>.
+        </p>
+      </aside>
+    )
+  }
+</Base>
+
+<style>
+  .aviso-dev {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 45;
+    max-width: 18rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px dashed var(--framboesa);
+    border-radius: var(--raio-s);
+    background: rgb(255 251 244 / 94%);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--chocolate);
+    box-shadow: var(--sombra-1);
+  }
+
+  .aviso-dev strong {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--framboesa);
+  }
+
+  .aviso-dev code {
+    font-size: 0.72rem;
+  }
+
+  @media (max-width: 899px) {
+    .aviso-dev {
+      bottom: 4.75rem;
+      max-width: 12rem;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/ui';
+</script>

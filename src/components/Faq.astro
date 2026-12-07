@@ -1,0 +1,127 @@
+---
+import { faq } from '../lib/site';
+---
+
+<section class="secao secao--creme" id="faq">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">Dúvidas</p>
+      <h2>Perguntas frequentes</h2>
+    </div>
+
+    <div class="perguntas">
+      {
+        faq.itens.map((item) => (
+          <details class="pergunta">
+            <summary>
+              <span>{item.pergunta}</span>
+              <span class="pergunta__icone" aria-hidden="true" />
+            </summary>
+            <p>{item.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .perguntas {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 54rem;
+  }
+
+  .pergunta {
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-m);
+    background: var(--creme-fundo);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .pergunta[open] {
+    border-color: color-mix(in srgb, var(--caramelo) 55%, transparent);
+    box-shadow: var(--sombra-1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pergunta:hover {
+      border-color: color-mix(in srgb, var(--caramelo) 40%, transparent);
+    }
+  }
+
+  .pergunta summary:active {
+    background: color-mix(in srgb, var(--caramelo) 10%, transparent);
+  }
+
+  .pergunta summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 1rem 1.15rem;
+    font-weight: 600;
+    color: var(--chocolate);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pergunta summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pergunta__icone {
+    position: relative;
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .pergunta__icone::before,
+  .pergunta__icone::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: var(--crosta);
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .pergunta__icone::after {
+    transform: rotate(90deg);
+  }
+
+  .pergunta[open] .pergunta__icone::after {
+    transform: rotate(0deg);
+  }
+
+  .pergunta p {
+    padding: 0 1.15rem 1.15rem;
+    font-size: 0.94rem;
+    color: color-mix(in srgb, var(--tinta) 80%, transparent);
+    animation: abrir 320ms var(--ease-out) both;
+  }
+
+  @keyframes abrir {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pergunta,
+    .pergunta__icone::before,
+    .pergunta__icone::after {
+      transition: none;
+    }
+  }
+</style>

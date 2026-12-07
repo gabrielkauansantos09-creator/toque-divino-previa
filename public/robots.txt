@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# PENDENTE: confirmar domínio definitivo (content/pendencias.json → "dominio")
+Sitemap: https://www.toquedivino.com.br/sitemap-index.xml

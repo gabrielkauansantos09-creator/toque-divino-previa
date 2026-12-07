@@ -1,0 +1,94 @@
+---
+import { site, getWhatsApp, telHref } from '../lib/site';
+import Icone from './Icone.astro';
+
+const wa = getWhatsApp();
+const href = wa
+  ? `https://wa.me/${wa.numero}?text=${encodeURIComponent(site.whatsapp.mensagemPadrao)}`
+  : telHref;
+const rotulo = wa ? 'Pedir pelo WhatsApp' : `Ligar para ${site.telefone.exibicao}`;
+---
+
+<a class="cta-flutuante" href={href} aria-label={rotulo}>
+  <Icone nome={wa ? 'mensagem' : 'telefone'} tamanho={18} class="icone" />
+  <span>{wa ? 'Pedir' : 'Ligar'}</span>
+</a>
+
+<style>
+  .cta-flutuante {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.7rem 1.15rem;
+    border-radius: var(--raio-full);
+    background: var(--framboesa);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 16px 30px -14px rgb(58 36 24 / 55%);
+    transform: translateY(var(--fy, 0px)) scale(var(--fs, 1));
+    transition:
+      transform 300ms var(--ease-spring),
+      opacity 260ms var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+
+  /* entra depois do hero, para não competir com o CTA principal */
+  :global(.js) .cta-flutuante {
+    --fy: 18px;
+    --fs: 0.94;
+
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(.js) .cta-flutuante[data-visivel] {
+    --fy: 0px;
+    --fs: 1;
+
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* recua quando o formulário de bolo está na tela, para não cobrir o botão */
+  :global(.js) .cta-flutuante[data-oculto] {
+    --fy: 12px;
+    --fs: 0.96;
+
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cta-flutuante:hover {
+    --fy: -2px;
+
+    background: var(--framboesa-escura);
+  }
+
+  .cta-flutuante:active {
+    --fs: 0.96;
+  }
+
+  @media (min-width: 900px) {
+    .cta-flutuante {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-flutuante,
+    .cta-flutuante:hover,
+    .cta-flutuante:active {
+      --fy: 0px;
+      --fs: 1;
+
+      transition: none;
+    }
+  }
+</style>

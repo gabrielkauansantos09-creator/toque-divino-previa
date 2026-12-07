@@ -1,0 +1,124 @@
+---
+import { Picture } from 'astro:assets';
+import { imagens } from '../lib/imagens';
+import { site, telefone } from '../lib/site';
+
+const horaAbertura = site.horario.abertura.replace(/^0/, '').replace(':00', 'h');
+---
+
+<section class="secao secao--creme" id="sobre">
+  <div class="container sobre">
+    <figure class="sobre__midia" data-reveal>
+      <Picture
+        src={imagens.paes}
+        formats={['avif', 'webp']}
+        widths={[420, 640, 900]}
+        sizes="(max-width: 900px) 92vw, 44vw"
+        alt="Pães artesanais esfriando em grade de madeira — imagem ilustrativa"
+        loading="lazy"
+        class="sobre__img"
+      />
+      <figcaption class="selo-ilustrativa">Imagem ilustrativa</figcaption>
+    </figure>
+
+    <div class="sobre__texto" data-reveal style="--reveal-delay:110ms">
+      <p class="olho">Sobre</p>
+      <h2>Uma padaria e confeitaria no Centro de Descalvado</h2>
+      <p>
+        A {site.nome} abre às {horaAbertura} e atende no local, para retirada e com entrega. No balcão e na vitrine: pão de queijo, brownies, doces
+        variados, bolos de aniversário e pizzas.
+      </p>
+      <p>
+        É uma padaria de bairro, do jeito que o centro de Descalvado conhece: atendimento direto,
+        produto feito para o dia e encomenda combinada na conversa.
+      </p>
+      <dl class="fatos">
+        <div>
+          <dt>Endereço</dt>
+          <dd>Av. Guerino Osvaldo, 116 — Centro</dd>
+        </div>
+        <div>
+          <dt>Telefone</dt>
+          <dd>{telefone}</dd>
+        </div>
+        <div>
+          <dt>Atendimento</dt>
+          <dd>{site.servicos.join(' · ')}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: center;
+  }
+
+  .sobre__midia {
+    position: relative;
+    margin: 0;
+  }
+
+  .sobre__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: clamp(var(--raio-m), 2.5vw, 28px);
+    box-shadow: var(--sombra-1);
+  }
+
+  .selo-ilustrativa {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--raio-full);
+    background: rgb(43 26 17 / 72%);
+    color: #fff;
+    font-size: 0.72rem;
+  }
+
+  .sobre__texto {
+    display: grid;
+    gap: 1rem;
+    max-width: 46ch;
+  }
+
+  .sobre__texto p {
+    color: color-mix(in srgb, var(--tinta) 82%, transparent);
+  }
+
+  .fatos {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linha);
+  }
+
+  .fatos div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .fatos dt {
+    font-weight: 600;
+    color: var(--crosta);
+  }
+
+  .fatos dd {
+    margin: 0;
+  }
+
+  @media (min-width: 900px) {
+    .sobre {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+  }
+</style>

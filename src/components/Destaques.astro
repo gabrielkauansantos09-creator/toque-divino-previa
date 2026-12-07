@@ -1,0 +1,197 @@
+---
+import { Picture } from 'astro:assets';
+import { destaques } from '../lib/site';
+import { imagens } from '../lib/imagens';
+import Icone from './Icone.astro';
+---
+
+<section class="secao" id="destaques">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">Destaques</p>
+      <h2>O que sai do forno e da vitrine</h2>
+      <p>
+        Os produtos que a Toque Divino já confirmou: pão de queijo, brownies, doces variados, bolos
+        de aniversário — e pizzas.
+      </p>
+    </div>
+
+    <ul class="destaques">
+      {
+        destaques.itens.map((item, indice) => (
+          <li class="destaque" data-reveal style={`--reveal-delay:${indice * 70}ms`}>
+            <div class="destaque__interno cartao" data-tilt>
+              <div class="destaque__midia">
+                <Picture
+                  src={imagens[item.imagem]}
+                  formats={['avif', 'webp']}
+                  widths={[320, 480, 640]}
+                  sizes="(max-width: 620px) 90vw, (max-width: 980px) 45vw, 30vw"
+                  alt={`${item.alt} — imagem ilustrativa`}
+                  loading="lazy"
+                  class="destaque__img"
+                />
+              </div>
+              <div class="destaque__corpo">
+                <h3>{item.titulo}</h3>
+                <p>{item.texto}</p>
+                <a class="destaque__link" href={item.ancora} aria-label={`${item.titulo} — ver detalhes`}>
+                  Ver detalhes
+                  <Icone nome="seta" tamanho={15} class="icone destaque__seta" />
+                </a>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="nota-ilustrativa">
+      * Imagens ilustrativas, geradas para esta prévia. Serão substituídas por fotos reais da loja.
+    </p>
+  </div>
+</section>
+
+<style>
+  .destaques {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    perspective: 1200px;
+  }
+
+  .destaque__interno {
+    --rx: 0deg;
+    --ry: 0deg;
+    --ly: 0px;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--ly), 0);
+    transform-style: preserve-3d;
+    transition:
+      transform 420ms var(--ease-out),
+      box-shadow 420ms var(--ease-out),
+      border-color 320ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .destaque__interno:hover {
+      --ly: -6px;
+
+      border-color: color-mix(in srgb, var(--caramelo) 55%, transparent);
+      box-shadow: var(--sombra-2);
+    }
+  }
+
+  /* toque: compressão no lugar do hover */
+  .destaque__interno:active {
+    --ly: 0px;
+
+    box-shadow: var(--sombra-1);
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(0.985);
+  }
+
+  .destaque__midia {
+    overflow: hidden;
+    background: var(--creme-suave);
+  }
+
+  .destaque__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .destaque__interno:hover .destaque__img {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (hover: none) {
+    .destaque__interno:active .destaque__img {
+      transform: scale(1.03);
+    }
+  }
+
+  .destaque__corpo {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.15rem 1.25rem 1.3rem;
+  }
+
+  .destaque__corpo p {
+    font-size: 0.94rem;
+    color: color-mix(in srgb, var(--tinta) 80%, transparent);
+  }
+
+  .destaque__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--framboesa);
+    text-decoration: none;
+  }
+
+  .destaque__seta {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .destaque__link:hover .destaque__seta,
+  .destaque__link:focus-visible .destaque__seta {
+    transform: translateX(4px);
+  }
+
+  /* celular: vira carrossel deslizável, com o próximo cartão aparecendo */
+  @media (max-width: 700px) {
+    .destaques {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 78%;
+      gap: 0.9rem;
+      margin-inline: -1.25rem;
+      padding: 0.25rem 1.25rem 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+      perspective: none;
+    }
+
+    .destaques::-webkit-scrollbar {
+      display: none;
+    }
+
+    .destaque {
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .destaque__interno {
+      transform: none;
+      transition: none;
+    }
+
+    .destaque__interno:hover {
+      --ly: 0px;
+    }
+
+    .destaque__interno:active,
+    .destaque__interno:hover .destaque__img,
+    .destaque__interno:active .destaque__img,
+    .destaque__link:hover .destaque__seta {
+      transform: none;
+    }
+  }
+</style>

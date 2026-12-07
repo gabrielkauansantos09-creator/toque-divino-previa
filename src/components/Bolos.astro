@@ -1,0 +1,312 @@
+---
+import { getWhatsApp, waLink, telefone, telHref } from '../lib/site';
+
+const wa = getWhatsApp();
+const mensagemInicial = 'Olá! Gostaria de encomendar um bolo de aniversário.';
+const waInicial = waLink(mensagemInicial);
+
+const faixasPessoas = [
+  '10 a 15 pessoas',
+  '15 a 25 pessoas',
+  '25 a 40 pessoas',
+  'Mais de 40 pessoas',
+  'Ainda não sei',
+];
+---
+
+<section class="secao" id="bolos">
+  <div class="container bolos">
+    <div class="bolos__texto" data-reveal>
+      <p class="olho">Encomendas</p>
+      <h2>O bolo da festa, combinado direto com a loja</h2>
+      <p>
+        Bolos de aniversário são um dos destaques da Toque Divino. Monte o pedido abaixo e envie pelo
+        WhatsApp: a mensagem vai pronta, com tudo o que a loja precisa saber.
+      </p>
+
+      <ol class="passos">
+        <li>
+          <span class="passos__numero" aria-hidden="true">1</span>
+          <div>
+            <strong>Tamanho e sabor</strong>
+            <p>Diga para quantas pessoas e o sabor que você quer.</p>
+          </div>
+        </li>
+        <li>
+          <span class="passos__numero" aria-hidden="true">2</span>
+          <div>
+            <strong>Data da festa</strong>
+            <p>Informe o dia — o prazo de encomenda é confirmado pela loja.</p>
+          </div>
+        </li>
+        <li>
+          <span class="passos__numero" aria-hidden="true">3</span>
+          <div>
+            <strong>Retirada ou entrega</strong>
+            <p>Escolha como prefere receber e combine os detalhes.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="bolos__nota">
+        Precisa de algo específico (recheio, decoração, restrição alimentar)? Escreva nas observações.
+        Quem confirma valores, prazo e disponibilidade é sempre a loja.
+      </p>
+    </div>
+
+    <div class="bolos__painel cartao" data-reveal style="--reveal-delay:120ms">
+      {
+        wa && waInicial ? (
+          <form class="form" data-form-bolo novalidate>
+            <div class="form__topo">
+              <h3>Montar pedido de bolo</h3>
+              {wa.placeholder && (
+                <span class="form__aviso-dev">WhatsApp de teste — número pendente</span>
+              )}
+            </div>
+
+            <div class="campo">
+              <label for="pessoas">Para quantas pessoas</label>
+              <select id="pessoas" name="pessoas" required>
+                <option value="">Selecione uma faixa</option>
+                {faixasPessoas.map((faixa) => (
+                  <option value={faixa}>{faixa}</option>
+                ))}
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="sabor">Sabor desejado</label>
+              <input
+                id="sabor"
+                name="sabor"
+                type="text"
+                required
+                autocomplete="off"
+                placeholder="Como você quer o bolo?"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="data">Data da festa</label>
+              <input id="data" name="data" type="date" required />
+            </div>
+
+            <fieldset class="campo grupo-radio">
+              <legend>Retirada ou entrega</legend>
+              <label>
+                <input type="radio" name="entrega" value="Retirada na loja" checked />
+                <span>Retirada na loja</span>
+              </label>
+              <label>
+                <input type="radio" name="entrega" value="Entrega" />
+                <span>Entrega</span>
+              </label>
+            </fieldset>
+
+            <div class="campo">
+              <label for="obs">Observações</label>
+              <textarea
+                id="obs"
+                name="obs"
+                rows="3"
+                placeholder="Recheio, decoração, restrições alimentares..."
+              ></textarea>
+            </div>
+
+            <a class="botao botao--primario botao--largo" href={waInicial} data-enviar-bolo>
+              Enviar pedido pelo WhatsApp
+            </a>
+            <p class="form__aviso" data-aviso-bolo aria-live="polite">
+              O pedido abre no WhatsApp com a mensagem pronta. Se não abrir, ligue para{' '}
+              <a href={telHref}>{telefone}</a>.
+            </p>
+          </form>
+        ) : (
+          <div class="sem-whatsapp">
+            <h3>Encomende pelo telefone</h3>
+            <p>
+              O WhatsApp da loja ainda não foi cadastrado. Ligue para combinar o bolo — tenha em mãos
+              tamanho, sabor, data e se prefere retirada ou entrega.
+            </p>
+            <a class="botao botao--primario botao--largo" href={telHref}>
+              Ligar {telefone}
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .bolos {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: start;
+  }
+
+  .bolos__texto {
+    display: grid;
+    gap: 1.2rem;
+    max-width: 44ch;
+  }
+
+  .passos {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .passos li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .passos__numero {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--caramelo) 22%, transparent);
+    color: var(--crosta);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .passos strong {
+    display: block;
+    font-size: 0.98rem;
+  }
+
+  .passos p {
+    font-size: 0.92rem;
+    color: color-mix(in srgb, var(--tinta) 76%, transparent);
+  }
+
+  .bolos__nota {
+    font-size: 0.88rem;
+    color: color-mix(in srgb, var(--tinta) 70%, transparent);
+  }
+
+  .bolos__painel {
+    padding: clamp(1.35rem, 1rem + 2vw, 2rem);
+  }
+
+  .form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .form__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .form__aviso-dev {
+    padding: 0.2rem 0.6rem;
+    border: 1px dashed color-mix(in srgb, var(--framboesa) 55%, transparent);
+    border-radius: var(--raio-full);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--framboesa);
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .campo label,
+  .campo legend {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--chocolate);
+  }
+
+  .campo input[type='text'],
+  .campo input[type='date'],
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--chocolate) 22%, transparent);
+    border-radius: var(--raio-s);
+    background: #fff;
+    font-size: 0.96rem;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .campo textarea {
+    resize: vertical;
+    min-height: 84px;
+  }
+
+  .campo input:focus-visible,
+  .campo select:focus-visible,
+  .campo textarea:focus-visible {
+    outline: none;
+    border-color: var(--framboesa);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--framboesa) 22%, transparent);
+  }
+
+  .campo [aria-invalid='true'] {
+    border-color: var(--framboesa);
+  }
+
+  .grupo-radio {
+    gap: 0.5rem;
+  }
+
+  .grupo-radio label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--tinta);
+  }
+
+  .grupo-radio input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--framboesa);
+  }
+
+  .form__aviso {
+    font-size: 0.82rem;
+    color: color-mix(in srgb, var(--tinta) 70%, transparent);
+  }
+
+  .form__aviso a {
+    color: var(--framboesa);
+    font-weight: 600;
+  }
+
+  .sem-whatsapp {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sem-whatsapp p {
+    font-size: 0.94rem;
+    color: color-mix(in srgb, var(--tinta) 78%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .bolos {
+      grid-template-columns: 1fr 0.9fr;
+    }
+  }
+</style>

@@ -1,0 +1,5 @@
+{
+  "habilitado": false,
+  "nota": "Nenhum depoimento autorizado por escrito até o momento. A seção só exibe depoimentos com autorização registrada em content/depoimentos.json (campo autorizadoEm) e texto exatamente como aprovado.",
+  "itens": []
+}

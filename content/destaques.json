@@ -1,0 +1,39 @@
+{
+  "itens": [
+    {
+      "titulo": "Pizzas",
+      "texto": "A Toque Divino também vende pizzas. Sabores e tamanhos você confere com a gente.",
+      "imagem": "pizza",
+      "alt": "Fatia de pizza com queijo derretido",
+      "ancora": "#cardapio"
+    },
+    {
+      "titulo": "Bolos de aniversário",
+      "texto": "Encomende o bolo da festa: tamanho, sabor e data combinados direto com a loja.",
+      "imagem": "bolo",
+      "alt": "Bolo de aniversário com cobertura cremosa e framboesas",
+      "ancora": "#bolos"
+    },
+    {
+      "titulo": "Brownies",
+      "texto": "Brownie de chocolate, do jeito que a gente faz na casa.",
+      "imagem": "brownie",
+      "alt": "Brownies de chocolate empilhados",
+      "ancora": "#cardapio"
+    },
+    {
+      "titulo": "Pão de queijo",
+      "texto": "Quentinho, do forno para o balcão.",
+      "imagem": "paoDeQueijo",
+      "alt": "Pão de queijo dourado em cesta de vime",
+      "ancora": "#cardapio"
+    },
+    {
+      "titulo": "Doces variados",
+      "texto": "Vitrine com doces para levar ou comer aqui mesmo.",
+      "imagem": "doces",
+      "alt": "Bandeja com doces variados",
+      "ancora": "#cardapio"
+    }
+  ]
+}

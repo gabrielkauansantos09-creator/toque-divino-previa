@@ -1,0 +1,44 @@
+{
+  "atualizadoEm": null,
+  "nota": "Cardápio completo e valores estão em confirmação com a loja. Consulte no balcão ou pelo telefone (19) 3583-8783.",
+  "categorias": [
+    {
+      "id": "paes-salgados",
+      "nome": "Pães e salgados",
+      "nota": null,
+      "itens": [
+        { "nome": "Pão de queijo", "descricao": null, "preco": null, "confirmado": true },
+        { "nome": "Pães", "descricao": null, "preco": null, "confirmado": true }
+      ]
+    },
+    {
+      "id": "doces",
+      "nome": "Doces e brownies",
+      "nota": null,
+      "itens": [
+        { "nome": "Brownie", "descricao": null, "preco": null, "confirmado": true },
+        { "nome": "Doces variados", "descricao": null, "preco": null, "confirmado": true }
+      ]
+    },
+    {
+      "id": "bolos",
+      "nome": "Bolos",
+      "nota": null,
+      "itens": [
+        { "nome": "Bolos de aniversário", "descricao": "Encomenda com sabor, tamanho e data combinados com a loja.", "preco": null, "confirmado": true }
+      ]
+    },
+    {
+      "id": "pizzas",
+      "nome": "Pizzas",
+      "nota": "A loja vende pizzas. Sabores, tamanhos e valores ainda serão confirmados.",
+      "itens": []
+    },
+    {
+      "id": "bebidas",
+      "nome": "Bebidas",
+      "nota": "Opções de bebidas: consulte no balcão ou pelo telefone.",
+      "itens": []
+    }
+  ]
+}

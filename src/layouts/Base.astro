@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { site, enderecoLinha, mapaBusca } from '../lib/site';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+
+const { titulo, descricao } = Astro.props;
+
+const origem = Astro.site ?? new URL(site.dominio.url);
+const base = import.meta.env.BASE_URL;
+const previa = import.meta.env.PUBLIC_PREVIA === '1';
+const canonical = new URL(base, origem).href;
+const ogImagem = new URL(`${base}og-toque-divino.jpg`, origem).href;
+
+// Dados estruturados somente com o que foi confirmado.
+// Horários e avaliações agregadas ficam de fora até a validação (content/pendencias.json).
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  name: site.nome,
+  description: descricao,
+  url: canonical,
+  image: ogImagem,
+  telephone: site.telefone.e164,
+  priceRange: site.faixaPreco,
+  hasMap: mapaBusca,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.endereco.rua,
+    addressLocality: site.endereco.cidade,
+    addressRegion: site.endereco.uf,
+    addressCountry: 'BR',
+  },
+  areaServed: {
+    '@type': 'City',
+    name: site.endereco.cidade,
+  },
+  servesCuisine: ['Padaria', 'Confeitaria', 'Pizza'],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#faf3e8" />
+    <meta name="robots" content={previa ? 'noindex, nofollow' : 'index, follow'} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImagem} />
+    <meta property="og:image:alt" content="Padaria Toque Divino" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    {!previa && <link rel="sitemap" href={`${base}sitemap-index.xml`} />}
+    <link rel="preload" as="image" href={`${base}og-toque-divino.jpg`} fetchpriority="low" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
+    <meta name="geo.placename" content={enderecoLinha()} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,355 @@
+---
+import { site, getWhatsApp, telHref } from '../lib/site';
+
+const wa = getWhatsApp();
+const ctaHref = wa
+  ? `https://wa.me/${wa.numero}?text=${encodeURIComponent(site.whatsapp.mensagemPadrao)}`
+  : telHref;
+const ctaTexto = wa ? 'Pedir no WhatsApp' : 'Ligar agora';
+
+const links = [
+  { href: '#destaques', texto: 'Destaques' },
+  { href: '#cardapio', texto: 'Cardápio' },
+  { href: '#bolos', texto: 'Bolos' },
+  { href: '#como-pedir', texto: 'Como pedir' },
+  { href: '#onde', texto: 'Onde estamos' },
+];
+---
+
+<header class="topo" data-topo id="topo">
+  <div class="container topo__linha">
+    <a class="marca" href="#topo">
+      <span class="marca__selo" aria-hidden="true">TD</span>
+      <span class="marca__nome">
+        {site.nome}
+        <small>Padaria &amp; confeitaria</small>
+      </span>
+    </a>
+
+    <button
+      class="menu"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-principal"
+      aria-label="Abrir menu de navegação"
+      data-menu
+    >
+      <span class="menu__barra"></span>
+      <span class="menu__barra"></span>
+      <span class="menu__barra"></span>
+    </button>
+
+    <nav class="nav" id="nav-principal" aria-label="Navegação principal" data-nav>
+      <ul class="nav__lista">
+        {
+          links.map((link) => (
+            <li>
+              <a class="nav__link" href={link.href}>
+                {link.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="botao botao--primario nav__cta" href={ctaHref}>{ctaTexto}</a>
+    </nav>
+  </div>
+
+  <span class="topo__progresso" data-progresso aria-hidden="true"></span>
+</header>
+
+<style>
+  .topo {
+    --topo-texto: var(--creme);
+    --topo-selo-fundo: var(--creme);
+    --topo-selo-texto: var(--chocolate);
+
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    color: var(--topo-texto);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      transform 340ms var(--ease-out),
+      background-color 280ms var(--ease-out),
+      border-color 280ms var(--ease-out),
+      box-shadow 280ms var(--ease-out),
+      color 280ms var(--ease-out);
+  }
+
+  .topo[data-rolado] {
+    --topo-texto: var(--chocolate);
+    --topo-selo-fundo: var(--chocolate);
+    --topo-selo-texto: var(--creme);
+
+    background: color-mix(in srgb, var(--creme) 93%, transparent);
+    border-bottom-color: var(--linha);
+    box-shadow: 0 12px 30px -28px rgb(58 36 24 / 60%);
+    backdrop-filter: blur(14px);
+  }
+
+  .topo__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--topo);
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .marca__selo {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--topo-selo-fundo);
+    color: var(--topo-selo-texto);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition:
+      background-color 280ms var(--ease-out),
+      color 280ms var(--ease-out);
+  }
+
+  .marca__nome {
+    display: grid;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--topo-texto);
+    transition: color 280ms var(--ease-out);
+  }
+
+  .marca__nome small {
+    margin-top: 0.18rem;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--topo-texto) 72%, transparent);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.9rem;
+  }
+
+  .nav__lista {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .nav__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.4rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--topo-texto);
+    text-decoration: none;
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0.1rem;
+    left: 0;
+    height: 1.5px;
+    background: currentcolor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .nav__link:hover::after,
+  .nav__link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .nav__cta {
+    min-height: 44px;
+    padding: 0.65rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    border: 1px solid color-mix(in srgb, var(--topo-texto) 55%, transparent);
+    border-radius: 12px;
+  }
+
+  .menu__barra {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--topo-texto);
+    transition:
+      transform var(--dur) var(--ease-out),
+      opacity var(--dur) var(--ease-out),
+      background-color 280ms var(--ease-out);
+  }
+
+  .menu[aria-expanded='true'] .menu__barra:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu[aria-expanded='true'] .menu__barra:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu[aria-expanded='true'] .menu__barra:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .topo__progresso {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--caramelo), var(--framboesa));
+    transform: scaleX(var(--progresso, 0));
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  @media (max-width: 900px) {
+    .menu {
+      display: inline-flex;
+    }
+
+    /* painel do menu é claro, então os links voltam a ser escuros */
+    .nav {
+      --topo-texto: var(--chocolate);
+
+      position: fixed;
+      inset: var(--topo) 0 auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 1rem 1.25rem 1.5rem;
+      background: var(--creme-fundo);
+      border-bottom: 1px solid var(--linha);
+      box-shadow: var(--sombra-2);
+      opacity: 0;
+      transform: translateY(-115%);
+      visibility: hidden;
+      transition:
+        transform var(--dur-slow) var(--ease-out),
+        opacity 240ms var(--ease-out),
+        visibility 0s linear var(--dur-slow);
+    }
+
+    .nav[data-aberto] {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .nav__lista {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav__lista li {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity 320ms var(--ease-out),
+        transform 320ms var(--ease-out);
+    }
+
+    .nav[data-aberto] .nav__lista li {
+      opacity: 1;
+      transform: none;
+    }
+
+    .nav[data-aberto] .nav__lista li:nth-child(1) {
+      transition-delay: 80ms;
+    }
+
+    .nav[data-aberto] .nav__lista li:nth-child(2) {
+      transition-delay: 130ms;
+    }
+
+    .nav[data-aberto] .nav__lista li:nth-child(3) {
+      transition-delay: 180ms;
+    }
+
+    .nav[data-aberto] .nav__lista li:nth-child(4) {
+      transition-delay: 230ms;
+    }
+
+    .nav[data-aberto] .nav__lista li:nth-child(5) {
+      transition-delay: 280ms;
+    }
+
+    .nav__link {
+      display: block;
+      padding: 0.9rem 0.25rem;
+      border-bottom: 1px solid var(--linha);
+      font-size: 1.05rem;
+      color: var(--chocolate);
+    }
+
+    .nav__link::after {
+      display: none;
+    }
+
+    .nav__cta {
+      margin-top: 1.25rem;
+      min-height: 48px;
+      opacity: 0;
+      font-size: 1rem;
+      transition: opacity 320ms var(--ease-out);
+    }
+
+    .nav[data-aberto] .nav__cta {
+      opacity: 1;
+      transition-delay: 330ms;
+    }
+
+    /* header se recolhe ao descer, volta ao subir */
+    .topo[data-escondido] {
+      transform: translateY(-102%);
+    }
+
+    .topo[data-escondido] .menu__barra {
+      background: var(--topo-texto);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .nav__lista li,
+    .nav__cta,
+    .menu__barra,
+    .marca__selo,
+    .marca__nome,
+    .topo {
+      transition: none;
+    }
+  }
+</style>

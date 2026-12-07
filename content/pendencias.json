@@ -1,0 +1,118 @@
+{
+  "atualizadoEm": "2026-12-07",
+  "nota": "Cada item com estado \"aberto\" e bloqueiaPublicacao=true faz o script npm run check:publish falhar.",
+  "itens": [
+    {
+      "id": "whatsapp",
+      "titulo": "Número de WhatsApp para pedidos",
+      "detalhe": "Número não informado. Sem ele, o site usa o telefone fixo como CTA e o formulário de bolo aponta para um número de teste apenas em desenvolvimento.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "horario-fechamento",
+      "titulo": "Horário de fechamento",
+      "detalhe": "Só a abertura (6h) foi confirmada. Fechamento por dia da semana é necessário para o JSON-LD de horários e para o selo de status.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "dias-funcionamento",
+      "titulo": "Dias de funcionamento",
+      "detalhe": "Confirmar se abre todos os dias, domingos e feriados.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "fotos-reais",
+      "titulo": "Fotos reais autorizadas",
+      "detalhe": "Todas as imagens do site são ilustrativas (geradas por IA). Substituir por fotos da loja e dos produtos com autorização de uso.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "cardapio-oficial",
+      "titulo": "Cardápio oficial",
+      "detalhe": "Lista real de produtos por categoria. Hoje o site exibe apenas os itens citados no briefing (pão de queijo, brownies, doces variados, bolos, pizzas).",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "pizzas-sabores",
+      "titulo": "Sabores, tamanhos e preços das pizzas",
+      "detalhe": "A venda de pizzas foi informada pelo dono; sabores, tamanhos e valores não foram confirmados e não aparecem no site.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "precos",
+      "titulo": "Preços (ou decisão de não exibir)",
+      "detalhe": "Nenhum preço foi informado. Decidir se o cardápio terá valores ou se o site seguirá apenas com \"consulte no balcão\".",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "entrega-bairros-taxa",
+      "titulo": "Bairros atendidos e taxa de entrega",
+      "detalhe": "Confirmar área de entrega, prazo e taxa. Enquanto isso, o site informa apenas que há entrega.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "encomenda-antecedencia",
+      "titulo": "Antecedência mínima para bolos",
+      "detalhe": "Prazo necessário para encomenda de bolo não confirmado. O formulário não promete prazo.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "depoimentos",
+      "titulo": "Depoimentos autorizados",
+      "detalhe": "Nenhum depoimento por escrito. A seção de depoimentos está oculta; apenas a nota agregada do Google é exibida.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "google-revalidar",
+      "titulo": "Revalidar nota do Google",
+      "detalhe": "4,4/5 com 310 avaliações foi coletado de fonte secundária. Revalidar no perfil do Google e registrar a data da consulta antes de publicar.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "dominio",
+      "titulo": "Domínio definitivo",
+      "detalhe": "astro.config.mjs usa https://www.toquedivino.com.br como placeholder. Ajustar canonical, sitemap e robots.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "logo",
+      "titulo": "Logo",
+      "detalhe": "Não há arquivo de logo. O site usa um wordmark tipográfico; substituir pelo logo oficial (SVG) se existir.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "instagram",
+      "titulo": "Instagram / redes sociais",
+      "detalhe": "Perfil oficial não confirmado. Os links de redes não aparecem no rodapé enquanto forem null.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "revisao-textos",
+      "titulo": "Revisão dos textos pelo dono",
+      "detalhe": "Todos os textos foram escritos apenas com os fatos do briefing. Precisam de aprovação final do proprietário.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "cep",
+      "titulo": "CEP",
+      "detalhe": "Não informado. O JSON-LD usa rua, bairro, cidade e UF sem postalCode.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    }
+  ]
+}

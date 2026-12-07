@@ -1,0 +1,172 @@
+---
+import { site, telefone, telHref, enderecoLinha } from '../lib/site';
+
+const ano = new Date().getFullYear();
+
+const navegacao = [
+  { href: '#destaques', texto: 'Destaques' },
+  { href: '#cardapio', texto: 'Cardápio' },
+  { href: '#bolos', texto: 'Bolos de aniversário' },
+  { href: '#avaliacoes', texto: 'Avaliações' },
+  { href: '#sobre', texto: 'Sobre a padaria' },
+  { href: '#onde', texto: 'Localização' },
+];
+---
+
+<footer class="rodape">
+  <div class="container rodape__grade">
+    <div class="rodape__marca">
+      <span class="rodape__selo" aria-hidden="true">TD</span>
+      <p class="rodape__nome">{site.nome}</p>
+      <p class="rodape__desc">
+        Padaria e confeitaria no Centro de Descalvado. Pão de queijo, brownies, doces, bolos de
+        aniversário e pizzas.
+      </p>
+    </div>
+
+    <div class="rodape__col">
+      <h2 class="rodape__titulo">Contato</h2>
+      <address>
+        <span>{enderecoLinha()}</span>
+        <a href={telHref}>{telefone}</a>
+      </address>
+    </div>
+
+    <div class="rodape__col">
+      <h2 class="rodape__titulo">Navegar</h2>
+      <ul class="rodape__links">
+        {
+          navegacao.map((link) => (
+            <li>
+              <a href={link.href}>{link.texto}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container rodape__base">
+    <p>© {ano} {site.nome}. Todos os direitos reservados.</p>
+    <p>
+      Imagens ilustrativas, não são fotos da loja. Site sem rastreamento: nenhum cookie é usado
+      antes de você abrir o mapa.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4rem) 2rem;
+    background: var(--chocolate);
+    color: color-mix(in srgb, var(--creme) 82%, transparent);
+  }
+
+  .rodape__grade {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .rodape__marca {
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+    max-width: 34ch;
+  }
+
+  .rodape__selo {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid rgb(250 243 232 / 30%);
+    border-radius: 50%;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--creme);
+  }
+
+  .rodape__nome {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--creme);
+  }
+
+  .rodape__desc {
+    font-size: 0.9rem;
+  }
+
+  .rodape__titulo {
+    margin-bottom: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--caramelo);
+  }
+
+  .rodape__col address {
+    display: grid;
+    gap: 0.35rem;
+    font-style: normal;
+    font-size: 0.92rem;
+  }
+
+  .rodape__col a {
+    color: var(--creme);
+    text-decoration: none;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .rodape__col a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .rodape__links {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.92rem;
+  }
+
+  .rodape__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(250 243 232 / 16%);
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--creme) 65%, transparent);
+  }
+
+  @media (min-width: 760px) {
+    .rodape__grade {
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .rodape {
+      padding-bottom: 6rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .rodape__col a,
+    .rodape__links a {
+      min-height: 44px;
+    }
+
+    .rodape__base {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
+</style>

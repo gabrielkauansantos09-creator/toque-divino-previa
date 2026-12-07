@@ -1,0 +1,153 @@
+---
+import { site, notaExibicao, mapaBusca, depoimentos } from '../lib/site';
+import Icone from './Icone.astro';
+
+const depoimentosVisiveis = depoimentos.habilitado
+  ? depoimentos.itens.filter((item) => Boolean(item.autorizadoEm))
+  : [];
+---
+
+<section class="secao" id="avaliacoes">
+  <div class="container">
+    <div class="avaliacoes cartao" data-reveal>
+      <div class="avaliacoes__nota" aria-hidden="true">
+        <span class="avaliacoes__numero" data-contador={String(site.google.nota)}>
+          {notaExibicao}
+        </span>
+        <span class="avaliacoes__de">de 5</span>
+      </div>
+
+      <div class="avaliacoes__texto">
+        <p class="olho">Avaliações</p>
+        <h2>
+          <span class="sr-only">{notaExibicao} de 5 — </span>{site.google.avaliacoes} avaliações no
+          Google
+        </h2>
+        <p>
+          Nota agregada do perfil da loja no {site.google.fonte}. Não reproduzimos comentários de
+          clientes: depoimentos só aparecem aqui com autorização por escrito.
+          {!site.google.consultadoEm && ' Data da consulta a confirmar.'}
+        </p>
+        <a class="avaliacoes__link" href={mapaBusca} target="_blank" rel="noopener noreferrer">
+          Ver o perfil no Google
+          <Icone nome="link-externo" tamanho={15} class="icone avaliacoes__seta" />
+        </a>
+      </div>
+    </div>
+
+    {
+      depoimentosVisiveis.length > 0 && (
+        <ul class="depoimentos">
+          {depoimentosVisiveis.map((item) => (
+            <li class="depoimento cartao">
+              <blockquote>
+                <p>“{item.texto}”</p>
+                <footer>
+                  — {item.autor}
+                  {item.contexto ? `, ${item.contexto}` : ''}
+                </footer>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .avaliacoes {
+    display: grid;
+    gap: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 1rem + 3vw, 2.75rem);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--caramelo) 14%, var(--creme-fundo)),
+      var(--creme-fundo) 60%
+    );
+  }
+
+  .avaliacoes__nota {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    color: var(--crosta);
+  }
+
+  .avaliacoes__numero {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 2rem + 5vw, 4.75rem);
+    font-weight: 600;
+    line-height: 0.9;
+    color: var(--chocolate);
+  }
+
+  .avaliacoes__de {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .avaliacoes__texto {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 52ch;
+  }
+
+  .avaliacoes__texto h2 {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+  }
+
+  .avaliacoes__texto p {
+    font-size: 0.92rem;
+    color: color-mix(in srgb, var(--tinta) 76%, transparent);
+  }
+
+  .avaliacoes__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--framboesa);
+    text-decoration: none;
+  }
+
+  .avaliacoes__seta {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .avaliacoes__link:hover .avaliacoes__seta {
+    transform: translate(2px, -2px);
+  }
+
+  .depoimentos {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+
+  .depoimento {
+    padding: 1.25rem;
+  }
+
+  .depoimento blockquote p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--chocolate);
+  }
+
+  .depoimento footer {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--crosta);
+  }
+
+  @media (min-width: 780px) {
+    .avaliacoes {
+      grid-template-columns: auto 1fr;
+    }
+  }
+</style>

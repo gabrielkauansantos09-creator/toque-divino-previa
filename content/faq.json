@@ -1,0 +1,20 @@
+{
+  "itens": [
+    {
+      "pergunta": "Que horas a Toque Divino abre?",
+      "resposta": "Abrimos às 6h. O horário de fechamento ainda não foi confirmado pela loja — ligue para (19) 3583-8783 antes de ir no fim do dia."
+    },
+    {
+      "pergunta": "Onde fica a padaria?",
+      "resposta": "Na Av. Guerino Osvaldo, 116 — Centro, Descalvado–SP."
+    },
+    {
+      "pergunta": "Dá para encomendar um bolo de aniversário?",
+      "resposta": "Sim: bolos de aniversário são um dos destaques da casa. Tamanho, sabor e prazo são combinados direto com a loja pelo telefone (19) 3583-8783."
+    },
+    {
+      "pergunta": "Vocês entregam?",
+      "resposta": "Sim. Atendemos no local, para retirada e com entrega. Os bairros atendidos e a taxa de entrega devem ser confirmados pelo telefone."
+    }
+  ]
+}

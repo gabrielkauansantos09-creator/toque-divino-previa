@@ -1,0 +1,263 @@
+---
+import { cardapio, isDev, telefone, telHref } from '../lib/site';
+
+const categorias = cardapio.categorias;
+---
+
+<section class="secao secao--creme" id="cardapio">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">Cardápio</p>
+      <h2>O cardápio, por categoria</h2>
+      <p>{cardapio.nota}</p>
+    </div>
+
+    <div class="cardapio">
+      <div class="abas" role="tablist" aria-label="Categorias do cardápio" data-abas>
+        {
+          categorias.map((categoria, indice) => (
+            <button
+              type="button"
+              role="tab"
+              class="aba"
+              id={`aba-${categoria.id}`}
+              aria-controls={`painel-${categoria.id}`}
+              aria-selected={indice === 0 ? 'true' : 'false'}
+              tabindex={indice === 0 ? 0 : -1}
+            >
+              {categoria.nome}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        categorias.map((categoria, indice) => (
+          <div
+            class="painel"
+            role="tabpanel"
+            id={`painel-${categoria.id}`}
+            aria-labelledby={`aba-${categoria.id}`}
+            tabindex="0"
+            hidden={indice !== 0}
+          >
+            {categoria.nota && <p class="painel__nota">{categoria.nota}</p>}
+
+            {categoria.itens.length > 0 ? (
+              <ul class="itens">
+                {categoria.itens.map((item) => (
+                  <li class="item">
+                    <div>
+                      <h3>{item.nome}</h3>
+                      {item.descricao && <p>{item.descricao}</p>}
+                    </div>
+                    {isDev && (
+                      <span class="item__preco" title="Preço pendente de confirmação">
+                        {item.preco ?? 'R$ —'}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="painel__vazio">
+                Ainda sem itens confirmados nesta categoria. Consulte a loja pelo telefone{' '}
+                <a href={telHref}>{telefone}</a>.
+              </p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="nota-ilustrativa">
+      Itens listados apenas a partir das informações confirmadas pelo dono. Preços, sabores e
+      descrições entram quando forem validados.
+    </p>
+  </div>
+</section>
+
+<style>
+  .cardapio {
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--creme);
+    box-shadow: var(--sombra-1);
+    overflow: hidden;
+  }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.9rem;
+    border-bottom: 1px solid var(--linha);
+    background: color-mix(in srgb, var(--creme-suave) 55%, transparent);
+  }
+
+  .aba {
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--raio-full);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--tinta) 78%, transparent);
+    transition:
+      background-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .aba:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .aba:active {
+    transform: scale(0.96);
+  }
+
+  .aba:hover {
+    background: color-mix(in srgb, var(--chocolate) 6%, transparent);
+    color: var(--chocolate);
+  }
+
+  .aba[aria-selected='true'] {
+    background: var(--chocolate);
+    border-color: var(--chocolate);
+    color: var(--creme);
+  }
+
+  .painel {
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    animation: aparecer var(--dur-slow) var(--ease-out) both;
+  }
+
+  .painel:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .painel__nota {
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    color: var(--crosta);
+  }
+
+  .painel__vazio {
+    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--tinta) 75%, transparent);
+  }
+
+  .painel__vazio a {
+    color: var(--framboesa);
+    font-weight: 600;
+  }
+
+  .itens {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px dashed color-mix(in srgb, var(--linha) 80%, transparent);
+  }
+
+  .item:last-child {
+    border-bottom: 0;
+  }
+
+  .item h3 {
+    font-family: var(--sans);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--chocolate);
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .item:hover h3 {
+      color: var(--framboesa);
+    }
+  }
+
+  @media (hover: none) {
+    .item:active {
+      background: color-mix(in srgb, var(--caramelo) 10%, transparent);
+    }
+
+    .item:active h3 {
+      color: var(--framboesa);
+    }
+  }
+
+  .item p {
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--tinta) 72%, transparent);
+  }
+
+  .item__preco {
+    flex: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--crosta);
+    border: 1px dashed color-mix(in srgb, var(--crosta) 40%, transparent);
+    border-radius: var(--raio-full);
+    padding: 0.2rem 0.65rem;
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* celular: abas em fita rolável, uma linha só */
+  @media (max-width: 640px) {
+    .abas {
+      flex-wrap: nowrap;
+      gap: 0.35rem;
+      padding: 0.7rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .abas::-webkit-scrollbar {
+      display: none;
+    }
+
+    .aba {
+      flex: none;
+    }
+
+    .painel {
+      padding: 1.15rem 1.05rem 1.35rem;
+    }
+
+    .item {
+      padding-block: 0.95rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .painel {
+      animation: none;
+    }
+  }
+</style>
